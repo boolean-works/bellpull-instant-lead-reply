@@ -11,7 +11,7 @@ import { fromLocal, toLocal } from "./time"
 test("service area: ray casting and ZIP fallback", async () => {
   assert.equal(pointInPolygon([-112.03, 33.48]), true, "Arcadia area is inside")
   assert.equal(pointInPolygon([-112.33, 33.45]), false, "Goodyear direction is outside")
-  assert.equal(extractZip("I'm at 4120 N 32nd St Phoenix 85018"), "85018")
+  assert.equal(extractZip("I'm at 200 W Washington St Phoenix 85003"), "85003")
   const inside = await checkArea("85018", null)
   assert.equal(inside.inside, true); assert.equal(inside.source, "zip-centroid")
   const outside = await checkArea("85085", null)

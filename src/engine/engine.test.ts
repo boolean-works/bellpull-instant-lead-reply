@@ -35,7 +35,7 @@ test("missed call, then job and ZIP, then a window: booked", async () => {
 })
 
 test("street address plus ZIP in one message is checked, not asked again", async () => {
-  const { thread, outs } = await convo(["can someone come out today", "kitchen sink is clogged", "4120 N 32nd St Phoenix 85018"])
+  const { thread, outs } = await convo(["can someone come out today", "kitchen sink is clogged", "200 W Washington St Phoenix 85003"])
   assert.equal(thread.awaiting, "slot")
   assert.match(outs.at(-1)!.text, /Next openings/)
 })

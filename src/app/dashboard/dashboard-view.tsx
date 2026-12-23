@@ -47,9 +47,9 @@ export function DashboardView({ seed, loadedAt }: { seed: Thread[]; loadedAt: st
           metaKeySelection={false}
           pt={{ table: { className: "w-full border-collapse text-left text-[15px]", "aria-label": "Leads" } as never }}
         >
-          <Column header="When" body={(r: Row) => <span className="whitespace-nowrap font-mono text-sm">{localTime(r.createdAt)}</span>} />
+          <Column header="When" body={(r: Row) => <span className="whitespace-nowrap font-mono text-xs sm:text-sm">{localTime(r.createdAt)}</span>} />
           <Column header="Came in as" body={(r: Row) => CHANNEL[r.channel]} headerClassName="max-md:hidden" bodyClassName="max-md:hidden" />
-          <Column header="Customer" body={(r: Row) => <span className="whitespace-nowrap">{r.mine && <span className="mr-1.5 rounded-full bg-sky-soft px-2 py-0.5 text-xs font-bold text-sky">You</span>}{r.lead.name ?? r.phone}</span>} />
+          <Column header="Customer" body={(r: Row) => <span>{r.mine && <span className="mr-1.5 inline-block rounded-full bg-sky-soft px-2 py-0.5 text-xs font-bold text-sky">You</span>}{r.lead.name ?? r.phone}</span>} />
           <Column header="Job" body={(r: Row) => (r.lead.jobId ? jobById(r.lead.jobId)?.label : r.lead.workNotOffered ? `${r.lead.workNotOffered} (not offered)` : "—")} headerClassName="max-sm:hidden" bodyClassName="max-sm:hidden" />
           <Column header="Status" body={(r: Row) => <Tag value={STATUS[r.status].label} severity={STATUS[r.status].severity} />} />
           <Column header="What happened" body={(r: Row) => <span className="text-sm text-ink-2">{r.reason ?? (r.awaiting ? `Waiting for ${r.awaiting === "slot" ? "a window choice" : `the ${r.awaiting}`}` : "—")}</span>} headerClassName="max-lg:hidden" bodyClassName="max-lg:hidden" />
@@ -76,7 +76,7 @@ function Kpi({ label, value, note, tone = "text-ink", className = "" }: { label:
     <div className={`card p-4 ${className}`}>
       <dt className="text-sm text-ink-2">{label}</dt>
       <dd className={`mt-1 font-display text-3xl font-extrabold ${tone}`}>{value}</dd>
-      <p className="mt-1 text-xs leading-snug text-ink-2">{note}</p>
+      <dd className="mt-1 text-xs leading-snug text-ink-2">{note}</dd>
     </div>
   )
 }

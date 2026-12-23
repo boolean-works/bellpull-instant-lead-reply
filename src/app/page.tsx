@@ -45,12 +45,12 @@ export default function Home() {
           <div className="card p-4">
             <dt className="text-sm text-ink-2">{MEASURED ? "Reply time on the live demo" : "Replies"}</dt>
             <dd className="mt-1 font-display text-xl font-bold">{MEASURED ? `${(MEASURED.medianMs / 1000).toFixed(2)} s median` : "In seconds, any hour"}</dd>
-            {MEASURED && <p className="mt-1 text-xs leading-snug text-ink-2">{MEASURED.runs} missed calls sent to this site&apos;s demo on {MEASURED.date}, timed from the request to the reply arriving back ({MEASURED.from}). p90 {(MEASURED.p90Ms / 1000).toFixed(2)} s; server time {MEASURED.medianServerMs} ms. Real texts add carrier delivery time.</p>}
+            {MEASURED && <dd className="mt-1 text-xs leading-snug text-ink-2">{MEASURED.runs} missed calls sent to this site&apos;s demo on {MEASURED.date} (UTC), timed from the request to the reply arriving back ({MEASURED.from}). p90 {(MEASURED.p90Ms / 1000).toFixed(2)} s; server time {MEASURED.medianServerMs} ms. Real texts add carrier delivery time.</dd>}
           </div>
           <div className="card p-4">
             <dt className="text-sm text-ink-2">Sample business</dt>
             <dd className="mt-1 font-display text-xl font-bold">Dry Wash Plumbing &amp; Air, Phoenix</dd>
-            <p className="mt-1 text-xs text-ink-2">Fictional. Numbers are in the reserved 555-01xx range.</p>
+            <dd className="mt-1 text-xs text-ink-2">Fictional. Numbers are in the reserved 555-01xx range.</dd>
           </div>
         </dl>
       </section>

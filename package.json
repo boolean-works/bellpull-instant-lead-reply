@@ -10,7 +10,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test:unit": "tsx --test \"src/**/*.test.ts\"",
     "test:e2e": "playwright test",
-    "measure": "tsx scripts/measure.ts"
+    "measure": "tsx scripts/measure.ts",
+    "shots": "tsx scripts/shots.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

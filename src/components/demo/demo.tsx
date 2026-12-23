@@ -28,7 +28,7 @@ const AREAS: { label: string; value: Area }[] = [
 const SUGGEST: Record<"start" | "job" | "address" | "slot" | "done", string[]> = {
   start: ["My AC is blowing warm air, 85018", "Kitchen sink is clogged", "I smell gas in the kitchen", "Do you clean pools?"],
   job: ["Water heater is leaking", "Toilet keeps running", "AC stopped working and my grandmother lives with us"],
-  address: ["4120 N 32nd St, Phoenix 85018", "85281", "85085"],
+  address: ["200 W Washington St, Phoenix 85003", "85281", "85085"],
   slot: ["1", "the second one", "none of those work", "Can someone call me?"],
   done: ["Can I change the time?", "STOP", "HELP"],
 }

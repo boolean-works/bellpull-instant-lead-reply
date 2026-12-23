@@ -29,7 +29,7 @@ const pt = {
   dropdown: {
     root: ({ props }: Ctx) => ({ className: cx("relative inline-flex min-h-11 w-full cursor-pointer select-none items-center rounded-xl border border-ink/25 bg-white", "hover:border-copper", props?.disabled && "opacity-60") }),
     input: "flex-1 truncate px-3.5 py-2.5 text-[15px] text-ink focus:outline-none",
-    trigger: "flex min-h-11 w-10 shrink-0 self-stretch items-center justify-center text-ink-2",
+    trigger: { className: "flex min-h-11 w-10 shrink-0 self-stretch items-center justify-center text-ink-2", "aria-label": "Show options" },
     wrapper: "max-h-72 overflow-auto rounded-xl border border-dune bg-paper shadow-lg",
     list: "m-0 list-none py-1.5",
     item: ({ context }: Ctx) => ({ className: cx("min-h-11 cursor-pointer px-3.5 py-2.5 text-[15px]", context?.selected ? "bg-copper-soft font-semibold text-copper-dark" : context?.focused ? "bg-dune text-ink" : "text-ink hover:bg-dune") }),
@@ -64,9 +64,9 @@ const pt = {
     tbody: "",
     bodyRow: ({ context }: Ctx) => ({ className: cx("border-b border-dune transition-colors", context?.selected ? "bg-copper-soft" : "hover:bg-sand", context?.selectable && "cursor-pointer") }),
     column: {
-      headerCell: "whitespace-nowrap border-b-2 border-ink/15 px-3 py-2.5 font-mono text-xs uppercase tracking-wider text-ink-2",
+      headerCell: "whitespace-nowrap border-b-2 border-ink/15 px-2 py-2.5 sm:px-3 font-mono text-xs uppercase tracking-wider text-ink-2",
       headerContent: "flex items-center gap-1",
-      bodyCell: "px-3 py-3 align-top",
+      bodyCell: "px-2 py-3 align-top sm:px-3",
       sortIcon: "ml-1 text-ink-2",
     },
   },

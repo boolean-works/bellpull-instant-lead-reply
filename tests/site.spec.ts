@@ -17,7 +17,7 @@ test("demo: missed call to booked window", async ({ page }) => {
   await expect(phone(page)).toContainText("Missed call (no answer)")
   await chip(page, "Water heater is leaking")
   await expect(lastReply(page)).toContainText("address or ZIP")
-  await chip(page, "4120 N 32nd St, Phoenix 85018")
+  await chip(page, "200 W Washington St, Phoenix 85003")
   await expect(lastReply(page)).toContainText("Water heater repair: usually $180-$480")
   await expect(lastReply(page)).toContainText("Next openings")
   await chip(page, "1")

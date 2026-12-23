@@ -24,7 +24,7 @@ export function extractZip(text: string): string | null {
   return m ? m[1] : null
 }
 
-/** Street-ish text: a house number and a street word, e.g. "4120 N 32nd St". */
+/** Street-ish text: a house number and a street word, e.g. "200 W Washington St". */
 export function looksLikeAddress(text: string): string | null {
   const m = text.match(/\b\d{1,6}\s+(?:[NSEW]\.?\s+)?[A-Za-z0-9.' ]{2,40}?\b(?:st|street|ave|avenue|rd|road|dr|drive|ln|lane|blvd|boulevard|way|ct|court|pl|place|pkwy|parkway|cir|circle|trl|trail)\b\.?(?:[ ,]+(?:apt|unit|#)\s*\w+)?(?:[ ,]+[A-Za-z ]+)?(?:[ ,]+(?:az|arizona))?(?:[ ,]+8\d{4})?/i)
   return m ? m[0].trim().replace(/[ ,]+$/, "") : null
