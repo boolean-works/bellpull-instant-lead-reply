@@ -1,26 +1,43 @@
 @import "tailwindcss";
+@import "primeicons/primeicons.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-sand: #f6efe4;
+  --color-dune: #eadfcc;
+  --color-paper: #fffdf9;
+  --color-ink: #2b1d14;
+  --color-ink-2: #5a4636;
+  --color-copper: #9e4421;
+  --color-copper-dark: #7e3418;
+  --color-copper-soft: #f3dccd;
+  --color-sage: #3f6b4f;
+  --color-sage-soft: #dde9df;
+  --color-sky: #2c5f7c;
+  --color-sky-soft: #dbe8ef;
+  --color-ochre: #8a5a00;
+  --color-ochre-soft: #f5e6c4;
+  --color-plum: #6b3a6e;
+  --color-plum-soft: #eddff0;
+  --color-night: #1e1712;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-redhat-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { background: var(--color-sand); color: var(--color-ink); }
+body { font-family: var(--font-sans); }
+:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+::selection { background: var(--color-copper-soft); }
+
+@layer components {
+  .eyebrow { @apply font-mono text-xs uppercase tracking-[0.14em] text-copper; }
+  .card { @apply rounded-2xl border border-dune bg-paper; }
+  .prose-bp p { @apply leading-relaxed text-ink-2; }
+  .prose-bp a, a.link { @apply font-semibold text-copper underline decoration-copper/40 underline-offset-4 hover:decoration-copper; }
+  .btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-semibold transition-colors bg-copper text-white hover:bg-copper-dark; }
+  .btn-ghost { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 font-semibold transition-colors border border-ink/20 text-ink hover:border-copper hover:text-copper; }
+  .bubble-in { @apply self-start rounded-2xl rounded-bl-md bg-white px-3.5 py-2.5 text-[15px] text-ink shadow-sm; }
+  .bubble-out { @apply self-end rounded-2xl rounded-br-md bg-copper px-3.5 py-2.5 text-[15px] text-white; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
